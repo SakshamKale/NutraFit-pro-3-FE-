@@ -1,9 +1,10 @@
-import React, { use, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import logo from './Screenshot 2025-06-30 221420.jpg';
 import workImg from './img/work.jpg';
 import './MondaySchedule.css';
 import {useNavigate } from 'react-router';
 import userApi2  from './axiosinstance2';
+import { clearSession } from './localStore';
 
 import { useNotifications } from '../context/NotificationContext';
 
@@ -182,7 +183,7 @@ const handleImageUpload = (e) => {
         </section>
         
         
-          <button className="logout-btn" onClick={() => nav('/login')}> Log Out</button>
+          <button className="logout-btn" onClick={() => { clearSession(); nav('/login'); }}> Log Out</button>
         </div>
         
     </>

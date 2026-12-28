@@ -6,6 +6,9 @@ import { useNavigate } from 'react-router';
 import { useNotifications } from '../context/NotificationContext';
 
 import userApi2  from './axiosinstance2';
+import { API_BASE, CHAT_TIMEOUT_MS } from './apiConfig';
+import { localDietReply } from './localDiet';
+import { clearSession } from './localStore';
 const NutraFitChat = () => { 
   const [messages, setMessages] = useState([
     {
@@ -55,19 +58,29 @@ const handleImageUpload = (e) => {
     setIsTyping(true);
 
     try {
-      const response = await fetch("https://nutrafit-pro-3-backend.onrender.com/api/chat", {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), CHAT_TIMEOUT_MS);
+      const response = await fetch(`${API_BASE}/api/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: updatedMessages }),
+        signal: controller.signal,
       });
+      clearTimeout(timer);
 
-      const data = await response.json();
-
-      if (data && data.reply) {
-        setMessages([...updatedMessages, { role: "assistant", content: data.reply }]);
+      const raw = await response.text();
+      let data = null;
+      try {
+        data = raw ? JSON.parse(raw) : null;
+      } catch {
+        data = null;
       }
+
+      const reply = data?.reply || localDietReply(updatedMessages);
+      setMessages([...updatedMessages, { role: "assistant", content: reply }]);
     } catch (error) {
       console.error("Error sending message:", error);
+      setMessages([...updatedMessages, { role: "assistant", content: localDietReply(updatedMessages) }]);
     } finally {
       setIsTyping(false);
     }
@@ -173,7 +186,7 @@ useEffect(() => {
             placeholder="Ask anything about your diet, workouts, or goals..."
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            onKeyPress={(e) => e.key === 'Enter' && handleSend()}
+            onKeyDown={(e) => e.key === 'Enter' && handleSend()}
           />
           <button onClick={handleSend} style={{ position: 'relative', top: '-8px' }}>
             ➤
@@ -212,7 +225,7 @@ useEffect(() => {
       </section>
       
       
-        <button className="logout-btn" onClick={() => nav2('/login')}> Log Out</button>
+        <button className="logout-btn" onClick={() => { clearSession(); nav2('/login'); }}> Log Out</button>
       </div>
     </div>
   );

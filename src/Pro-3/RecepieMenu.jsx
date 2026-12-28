@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router';
 import logo from './Screenshot 2025-06-30 221420.jpg';
 import { useNotifications } from '../context/NotificationContext';
 import userApi2  from './axiosinstance2';
+import { clearSession } from './localStore';
 import vsimg from '../REC/1.jpg'
 import PTimg from '../REC/2.jpeg'
 import rajmaImg from '../REC/3.jpeg'
@@ -241,7 +242,7 @@ const NutraFitRecipes = () => {
       </section>
       
       
-        <button className="logout-btn" onClick={() => nav1000('/login')}> Log Out</button>
+        <button className="logout-btn" onClick={() => { clearSession(); nav1000('/login'); }}> Log Out</button>
       </div>
       
     </div>

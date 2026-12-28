@@ -6,6 +6,7 @@ import Typed from 'typed.js';
 
  
 import userApi2  from './axiosinstance2';
+import { clearSession } from './localStore';
 
 import logo from './Screenshot 2025-06-30 221420.jpg';
 import h1 from './img/h1.jpg';
@@ -243,7 +244,7 @@ const handleImageUpload = (e) => {
 </section>
 
 
-  <button className="logout-btn" onClick={() => {     nav('/login')}}> Log Out</button>
+  <button className="logout-btn" onClick={() => { clearSession(); nav('/login'); }}> Log Out</button>
 </div>
 
 

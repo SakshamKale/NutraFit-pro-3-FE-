@@ -13,6 +13,7 @@ import dinnerImg from './dinner3.jpg';
 import caloriImg from './calori1.png';
 import logo from './Screenshot 2025-06-30 221420.jpg';
 import userApi2  from './axiosinstance2';
+import { clearSession } from './localStore';
 const Cc = () => {
   
 const product = { 
@@ -537,7 +538,7 @@ if (totals.cal > goal.cal) limitMessages.push(`You’ve exceeded your calorie go
       </section>
       
       
-        <button className="logout-btn" onClick={() => nav1('/login')}> Log Out</button>
+        <button className="logout-btn" onClick={() => { clearSession(); nav1('/login'); }}> Log Out</button>
       </div>
       
     </div>
