@@ -58,6 +58,7 @@ function Default() {
             <Route path="/nutrafitchat" element={<NutraFitChat />} />
             <Route path='/form' element={<RegistrationForm/>}/>
             <Route path="/cc" element={<Cc />} />
+            <Route path="/Cc" element={<Cc />} />
             <Route path='/recMenu' element={<NutraFitRecipes/>}/>
             <Route path='/vegsam' element={<VegetableSambar/>}/>
             <Route path='/pannert' element={<PaneerTikka/>}/>
